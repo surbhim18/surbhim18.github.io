@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://surbhi-mittal.com/sitemap.xml

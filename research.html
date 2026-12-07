@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="Research by Surbhi Mittal across Responsible AI, model behavior, evaluation, and adaptation." name="description"/>
+<title>Research — Surbhi Mittal</title>
+  <link rel="canonical" href="https://surbhi-mittal.com/research.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Surbhi Mittal">
+  <meta property="og:url" content="https://surbhi-mittal.com/research.html">
+  <meta property="og:title" content="Research — Surbhi Mittal">
+  <meta property="og:description" content="Research by Surbhi Mittal across Responsible AI, model behavior, evaluation, and adaptation.">
+  <meta property="og:image" content="https://surbhi-mittal.com/assets/images/profile.jpeg">
+  <meta property="og:image:alt" content="Portrait of Surbhi Mittal">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Research — Surbhi Mittal">
+  <meta name="twitter:description" content="Research by Surbhi Mittal across Responsible AI, model behavior, evaluation, and adaptation.">
+  <meta name="twitter:image" content="https://surbhi-mittal.com/assets/images/profile.jpeg">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/icons/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link href="style.css" rel="stylesheet"/>
+<style>
+    /* Research-page additions; keeps the shared V2 visual language intact. */
+    .research-intro > * {
+      max-width: 760px;
+    }
+
+    .research-streams {
+      padding: 35px 0 72px;
+    }
+
+    .research-stream {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 32%;
+      gap: 78px;
+      align-items: center;
+      padding: 72px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .research-stream:first-child {
+      padding-top: 30px;
+    }
+
+    .research-stream.reverse {
+      grid-template-columns: 32% minmax(0, 1fr);
+    }
+
+    .research-stream.reverse .research-visual {
+      order: 1;
+    }
+
+    .research-stream.reverse .research-copy {
+      order: 2;
+    }
+
+    .stream-number {
+      margin-bottom: 12px;
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    .research-copy h2 {
+      margin-bottom: 20px;
+      font-size: clamp(30px, 3.7vw, 45px);
+    }
+
+    .research-copy > p {
+      max-width: 680px;
+      color: #555149;
+    }
+
+    .research-detail {
+      margin-top: 26px;
+      padding-top: 22px;
+      border-top: 1px solid var(--rule);
+    }
+
+    .research-detail p {
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+
+    .detail-label {
+      display: inline-block;
+      min-width: 145px;
+      color: var(--muted);
+      font-size: 10px;
+      letter-spacing: .11em;
+      text-transform: uppercase;
+    }
+
+    .output {
+      margin-top: 21px !important;
+      color: var(--accent) !important;
+      font-size: 12px !important;
+      letter-spacing: .025em;
+    }
+
+    .research-visual {
+      min-height: 250px;
+      border: 1px solid var(--rule);
+      background: var(--paper2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+      color: var(--muted);
+      text-align: center;
+      font-family: var(--serif);
+      font-size: 14px;
+      font-style: italic;
+    }
+
+    .publications {
+      padding: 64px 0 72px;
+      background: var(--paper2);
+    }
+
+    .publications-head {
+      display: grid;
+      grid-template-columns: 230px minmax(0, 1fr);
+      gap: 70px;
+      margin-bottom: 38px;
+    }
+
+    .publications-head h2 {
+      margin: 0;
+    }
+
+    .publication-list {
+      max-width: 830px;
+      margin-left: 300px;
+    }
+
+    .publication-year {
+      display: grid;
+      grid-template-columns: 58px minmax(0, 1fr);
+      gap: 24px;
+      padding: 23px 0;
+      border-top: 1px solid var(--rule);
+    }
+
+    .publication-year > span {
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .publication-year p {
+      margin: 0 0 11px;
+      color: #555149;
+      font-size: 12.5px;
+      line-height: 1.55;
+    }
+
+    .publication-year p:last-child {
+      margin-bottom: 0;
+    }
+
+    .publication-links {
+      margin: 30px 0 0 300px;
+      display: flex;
+      gap: 24px;
+      font-size: 12px;
+    }
+
+    .publication-links a {
+      padding-bottom: 2px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    @media (max-width: 760px) {
+      .research-stream,
+      .research-stream.reverse {
+        grid-template-columns: 1fr;
+        gap: 34px;
+        padding: 55px 0;
+      }
+
+      .research-stream.reverse .research-copy,
+      .research-stream.reverse .research-visual {
+        order: initial;
+      }
+
+      .research-visual {
+        min-height: 190px;
+      }
+
+      .publications-head {
+        grid-template-columns: 1fr;
+        gap: 15px;
+      }
+
+      .publication-list,
+      .publication-links {
+        margin-left: 0;
+      }
+
+      .publication-year {
+        grid-template-columns: 45px minmax(0, 1fr);
+        gap: 15px;
+      }
+    }
+  
+/* Research typography and responsive spacing refinement. */
+.research-stream,
+.research-stream.reverse {
+  grid-template-columns: minmax(0, 1.65fr) minmax(210px, 1fr);
+  gap: clamp(30px, 4vw, 58px);
+  align-items: start;
+  padding-block: 76px;
+}
+.research-stream.reverse { grid-template-columns: minmax(210px, 1fr) minmax(0, 1.65fr); }
+.research-copy { min-width: 0; }
+.research-copy h2 {
+  font-size: clamp(29px, 3vw, 39px);
+  line-height: 1.19;
+  letter-spacing: -.018em;
+  overflow-wrap: break-word;
+  margin-bottom: 19px;
+}
+.research-copy > p:not(.stream-number) {
+  font-size: 15.5px;
+  line-height: 1.77;
+  max-width: 66ch;
+}
+.research-detail { margin-top: 29px; padding-top: 20px; }
+.research-detail p,
+.research-detail p.output {
+  display: block;
+  margin: 0 0 19px !important;
+  font-size: 14px !important;
+  line-height: 1.65;
+  letter-spacing: normal !important;
+  overflow-wrap: anywhere;
+}
+.research-detail p:last-child { margin-bottom: 0 !important; }
+.research-detail .detail-label {
+  display: block;
+  min-width: 0;
+  margin-bottom: 5px;
+  font-size: 10.5px;
+  line-height: 1.4;
+  letter-spacing: .065em;
+  font-weight: 700;
+}
+.research-detail .detail-value { display: block; color: #48453f; }
+.research-detail .output .detail-value { color: var(--accent); font-size: 13px; }
+.research-visual { min-height: 225px; margin-top: 34px; }
+.publication-list { max-width: none; }
+.publication-year p { font-size: 13px; line-height: 1.65; overflow-wrap: anywhere; }
+@media (max-width: 850px) {
+  .research-stream, .research-stream.reverse {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 26px;
+    padding-block: 58px;
+  }
+  .research-stream.reverse .research-copy { order: 1; }
+  .research-stream.reverse .research-visual { order: 2; }
+  .research-visual { margin-top: 0; min-height: 190px; }
+  .research-copy h2 { font-size: clamp(28px, 5vw, 37px); }
+}
+@media (max-width: 560px) {
+  .research-stream, .research-stream.reverse { padding-block: 46px; }
+  .research-copy > p:not(.stream-number) { font-size: 15px; }
+  .research-detail p, .research-detail p.output { font-size: 13.5px !important; }
+  .publication-year { grid-template-columns: 1fr; gap: 8px; }
+  .publication-year p { font-size: 12.5px; }
+}
+
+/* Research figures from publications. */
+.research-visual.has-figure { display: block; min-height: 0; padding: 14px; background: #fff; font-style: normal; text-align: left; }
+.research-visual.has-figure img { width: 100%; height: auto; }
+.research-visual.has-figure figcaption { margin-top: 12px; color: var(--muted); font: 13px/1.55 var(--sans); }
+.fig-source { display: block; margin-top: 4px; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; }
+/* Collapsible research sections (S, 2 Dec 2026). */
+.research-streams { padding-top: 20px; }
+.stream-fold { border-bottom: 1px solid var(--rule); }
+.stream-fold > summary { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 40px 0; cursor: pointer; list-style: none; }
+.stream-fold > summary::-webkit-details-marker, .detail-fold > summary::-webkit-details-marker { display: none; }
+.stream-fold > summary::after { content: "+"; flex: none; font: 400 26px/1 var(--sans); color: var(--accent); }
+.stream-fold[open] > summary::after { content: "–"; }
+.stream-fold > summary h2 { margin: 0; font-size: clamp(29px, 3vw, 39px); line-height: 1.19; letter-spacing: -.018em; overflow-wrap: break-word; }
+.stream-fold > summary:hover h2 { color: var(--accent); }
+.stream-fold > summary:focus-visible, .detail-fold > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
+.stream-fold .research-stream, .stream-fold .research-stream.reverse { padding-block: 0 56px; border-bottom: 0; }
+.stream-fold .research-visual { margin-top: 0; }
+.detail-fold { margin-top: 26px; border-top: 1px solid var(--rule); }
+.detail-fold > summary { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 0 0; cursor: pointer; list-style: none; color: var(--muted); font: 700 10.5px/1.4 var(--sans); letter-spacing: .065em; text-transform: uppercase; }
+.detail-fold > summary::after { content: "+"; font: 400 18px/1 var(--sans); letter-spacing: 0; color: var(--accent); }
+.detail-fold[open] > summary::after { content: "–"; }
+.detail-fold > summary:hover { color: var(--ink); }
+.detail-fold .research-detail { margin-top: 0; padding-top: 20px; border-top: 0; }
+@media (max-width: 850px) {
+  .stream-fold > summary { padding: 32px 0; }
+  .stream-fold > summary h2 { font-size: clamp(26px, 5vw, 37px); }
+  .stream-fold .research-stream, .stream-fold .research-stream.reverse { padding-block: 0 44px; }
+}
+/* Paper links (2 Dec 2026). */
+.publication-year p strong a, .research-detail .detail-value a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--rule); transition: border-color .15s; }
+.publication-year p strong a:hover, .research-detail .detail-value a:hover { border-color: currentColor; }
+.publication-year p strong a:focus-visible, .research-detail .detail-value a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* Collapsible publications list. */
+.pub-fold > summary { grid-template-columns: 230px minmax(0, 1fr) auto; align-items: baseline; margin-bottom: 0; padding-bottom: 6px; cursor: pointer; list-style: none; }
+.pub-fold > summary .section-label { margin: 0; }
+.pub-fold[open] > summary { margin-bottom: 30px; }
+@media (max-width: 760px) { .pub-fold > summary { grid-template-columns: minmax(0, 1fr) auto; gap: 8px 16px; } .pub-fold > summary .section-label { grid-column: 1 / -1; } }
+.pub-fold > summary::-webkit-details-marker { display: none; }
+.pub-fold > summary h2 { margin: 0; }
+.pub-fold > summary::after { content: "+"; align-self: center; font: 400 26px/1 var(--sans); color: var(--accent); }
+.pub-fold[open] > summary::after { content: "–"; }
+.pub-fold > summary:hover h2 { color: var(--accent); }
+.pub-fold > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
+.pub-fold > summary:has(.publication-links) { grid-template-columns: 230px minmax(0, 1fr) auto auto; }
+.pub-fold > summary .publication-links { margin: 0 28px 0 0; align-self: center; }
+@media (max-width: 760px) { .pub-fold > summary:has(.publication-links) { grid-template-columns: minmax(0, 1fr) auto; } .pub-fold > summary .publication-links { grid-column: 1; grid-row: 3; margin: 4px 0 0; } }
+.collab-fold { margin-top: 28px; }
+.collab-group { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 24px; padding: 23px 0; border-top: 1px solid var(--rule); }
+.collab-group > span { color: var(--muted); font-size: 11px; font-weight: 600; }
+.collab-group p { margin: 0 0 11px; color: #555149; font-size: 12.5px; line-height: 1.55; }
+.collab-group p:last-child { margin-bottom: 0; }
+.collab-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 24px; padding: 28px 0; border-top: 1px solid var(--rule); }
+.collab-logo { height: 56px; display: flex; align-items: center; margin-bottom: 14px; }
+.collab-logo img { width: auto; height: 28px; max-width: 140px; object-fit: contain; filter: grayscale(1); opacity: .6; transition: opacity .2s, filter .2s; }
+.collab-logo img.emblem { height: 50px; }
+.collab-logo img.wide { height: 36px; max-width: 160px; }
+.collab-card:hover .collab-logo img { filter: none; opacity: 1; }
+.collab-wordmark { font: 400 22px/1.1 var(--serif); letter-spacing: -.01em; color: #6d6961; transition: color .2s; }
+.collab-card:hover .collab-wordmark { color: var(--ink); }
+.collab-logo-empty { width: 120px; border: 1px dashed var(--rule); border-radius: 10px; justify-content: center; color: var(--muted); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; }
+.collab-name { margin: 0 0 4px; font-size: 13px; font-weight: 600; color: var(--ink); }
+.collab-desc { margin: 0; font-size: 12.5px; line-height: 1.55; color: #555149; }
+@media (max-width: 760px) { .collab-cards { grid-template-columns: 1fr 1fr; gap: 24px 18px; } }
+.collab-photos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; padding-top: 23px; border-top: 1px solid var(--rule); }
+.collab-photo { margin: 0; aspect-ratio: 4 / 3; border: 1px dashed var(--rule); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
+.collab-photo img { width: 100%; height: 100%; object-fit: cover; border-radius: 12px; }
+@media (max-width: 760px) { .collab-group { grid-template-columns: 1fr; gap: 8px; } .collab-photos { grid-template-columns: 1fr 1fr; } }
+.research-visual.has-figure img.cover-img { width: min(100%, 260px); margin: 0 auto; box-shadow: 0 6px 18px rgba(24,24,22,.18); }
+.stream-fold, .pub-fold { margin: 0 0 18px; padding-inline: 34px; border: 1px solid var(--rule); border-radius: 16px; background: color-mix(in srgb, var(--paper2) 45%, var(--paper)); transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+.pub-fold { background: var(--paper); }
+.stream-fold > summary { padding: 30px 0; }
+.pub-fold > summary { padding: 26px 0 !important; margin-bottom: 0 !important; align-items: center !important; }
+.pub-fold[open] { padding-bottom: 30px; }
+.pub-fold[open] > summary { margin-bottom: 18px !important; }
+.stream-fold:hover, .pub-fold:hover { transform: translateY(-2px); border-color: #b9ab9b; box-shadow: 0 6px 18px rgba(24,24,22,.06); }
+.stream-fold[open], .pub-fold[open] { border-color: #b9ab9b; box-shadow: 0 6px 18px rgba(24,24,22,.06); }
+.stream-fold > summary::after, .pub-fold > summary::after, .detail-fold > summary::after { content: "+" !important; display: inline-block; transition: transform .3s ease; }
+.stream-fold[open] > summary::after, .pub-fold[open] > summary::after, .detail-fold[open] > summary::after { transform: rotate(45deg); }
+details[open] > :not(summary) { animation: fold-in .35s ease both; }
+@keyframes fold-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+@media (max-width: 760px) { .stream-fold, .pub-fold { padding-inline: 20px; } .stream-fold > summary { padding: 24px 0; } }
+@media (prefers-reduced-motion: reduce) { .stream-fold, .pub-fold, .stream-fold > summary::after, .pub-fold > summary::after, .detail-fold > summary::after { transition: none; } .stream-fold:hover, .pub-fold:hover { transform: none; } details[open] > :not(summary) { animation: none; } }
+.stream-fold > summary h2 { font-size: clamp(22px, 2.1vw, 27px) !important; line-height: 1.25; }
+.pub-fold > summary h2 { font-size: clamp(24px, 2.4vw, 30px) !important; }
+@media (max-width: 760px) { .stream-fold > summary h2 { font-size: 22px !important; } .pub-fold > summary h2 { font-size: 24px !important; } }
+</style>
+</head>
+<body>
+<header class="site-header">
+<div class="container header-inner">
+<a class="wordmark" href="index.html">SURBHI MITTAL</a>
+<nav aria-label="Main navigation">
+<a class="home-link" href="index.html" aria-label="Home"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 9.5V20h5v-5.5h3V20h5V9.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a aria-current="page" href="research.html">Research</a>
+<a href="expertise.html">Expertise</a>
+</nav>
+<a class="cta" href="lets-talk.html">Let’s talk ↗</a>
+</div>
+</header>
+<main>
+<section class="page-head">
+<div class="container research-intro">
+<p class="eyebrow">Research</p>
+<h1>From performance<br/>to <span class="accent">principles.</span></h1>
+<p>
+        My research examines AI systems across multiple levels — from the data they learn from,
+        to how their behavior changes, how that behavior is evaluated, and how the systems
+        themselves can be adapted.
+      </p>
+</div>
+</section>
+<section class="research-streams">
+<div class="container">
+<details class="stream-fold">
+<summary class="stream-head"><span class="stream-title"><p class="stream-number">01 · Dataset level</p>
+<h2>Responsible AI begins with Responsible Datasets.</h2></span></summary>
+<div class="research-stream">
+<div class="research-copy">
+<p>Responsible datasets form the backbone of Responsible AI. This work examined dataset metadata to assess demographic representation, regulatory compliance, and the questions that must be addressed for responsible development using these datasets.</p>
+<details class="detail-fold">
+<summary>Learning · Skills · Domains · Publications</summary>
+<div class="research-detail"><p><span class="detail-label">Learning</span><span class="detail-value">Existing datasets suffer from inadequate demographic representation. They also exhibit gaps in regulatory compliance, particularly regarding the right to withdraw consent and to request data erasure.</span></p><p><span class="detail-label">Skills</span><span class="detail-value">Dataset auditing · Demographic representation analysis · Regulatory assessment · Domain-specific evaluation</span></p><p><span class="detail-label">Domains</span><span class="detail-value">Biometrics · Healthcare</span></p><p class="output"><span class="detail-label">Publications</span><span class="detail-value"><a href="https://doi.org/10.1038/s42256-024-00874-y" target="_blank" rel="noopener">Nature Machine Intelligence 2024</a> · August issue cover</span></p></div>
+</details>
+</div>
+<figure class="research-visual has-figure">
+<img class="cover-img" src="assets/images/research/nmi-cover-aug2024.png" alt="Nature Machine Intelligence, August 2024 cover: two stacks of data discs under the headline Examining dataset responsibility in machine learning." loading="lazy">
+<figcaption>Cover, Nature Machine Intelligence, Aug 2024.</figcaption>
+</figure>
+</div>
+</details>
+<details class="stream-fold">
+<summary class="stream-head"><span class="stream-title"><p class="stream-number">02 · Model behavior</p>
+<h2>Assessing Biases and Dependencies in AI Models</h2></span></summary>
+<div class="research-stream reverse">
+<div class="research-copy">
+<p>Across facial analysis and generative AI, I have studied how models respond to deliberate variations in input characteristics, including demographic attributes, noise and distortions, input markers, and language. By systematically varying selected input characteristics and observing the resulting outputs, I investigate biases, co-occurrence correlations, and learned associations.</p>
+<details class="detail-fold">
+<summary>Learning · Skills · Domains · Publications</summary>
+<div class="research-detail"><p><span class="detail-label">Learning</span><span class="detail-value">Changes in input characteristics can produce substantial shifts in model behavior. These shifts can reveal biases and dependencies that are not apparent from aggregate performance.</span></p><p><span class="detail-label">Skills</span><span class="detail-value">Model diagnostics · Controlled experimentation · Bias analysis</span></p><p><span class="detail-label">Domains</span><span class="detail-value">Biometrics · Generative AI · Multilingual AI</span></p><p class="output"><span class="detail-label">Publications</span><span class="detail-value"><a href="https://openaccess.thecvf.com/content/ICCV2021W/RPRMI/html/Majumdar_Unravelling_the_Effect_of_Image_Distortions_for_Biased_Prediction_of_ICCVW_2021_paper.html" target="_blank" rel="noopener">ICCVW 2021</a> · <a href="https://ojs.aaai.org/index.php/AAAI/article/view/21500" target="_blank" rel="noopener">AAAI 2022</a> · <a href="https://doi.org/10.1109/FG57933.2023.10042564" target="_blank" rel="noopener">FG 2023</a> · <a href="https://doi.org/10.1007/978-3-031-73223-2_4" target="_blank" rel="noopener">ECCV 2024</a> · <a href="https://data.mlr.press/assets/pdf/v02-22.pdf" target="_blank" rel="noopener">DMLR 2025</a> · Co-occurrence analysis (under review)</span></p></div>
+</details>
+</div>
+<figure class="research-visual has-figure">
+<img src="assets/images/research/indic-languages-examples.jpg" alt="Grid of generated images: the same prompts for a pitcher, a stove and a house in English and Hindi give very different outputs." loading="lazy">
+<figcaption>Same prompts, different language: Midjourney (top) and DALL·E 3 (bottom) given equivalent English and Hindi prompts. <span class="fig-source">ECCV, 2024</span></figcaption>
+</figure>
+</div>
+</details>
+<details class="stream-fold">
+<summary class="stream-head"><span class="stream-title"><p class="stream-number">03 · Model evaluation</p>
+<h2>Measuring and Quantifying Model Behavior</h2></span></summary>
+<div class="research-stream">
+<div class="research-copy">
+<p>Observing a failure mode is only the beginning. A recurring part of my research has been deciding how differences in model behavior should be measured: designing and selecting metrics, comparing outcomes across groups and conditions, and quantifying disparities that aggregate performance can obscure.</p>
+<details class="detail-fold">
+<summary>Learning · Skills · Domains · Publications</summary>
+<div class="research-detail"><p><span class="detail-label">Learning</span><span class="detail-value">Meaningful evaluation requires metrics that capture specific failure modes and differences in model behavior.</span></p><p><span class="detail-label">Skills</span><span class="detail-value">Metric design · Quantitative evaluation · Comparative analysis · Fairness assessment · Robustness benchmarking</span></p><p><span class="detail-label">Domains</span><span class="detail-value">Biometrics · Generative AI · Multilingual AI</span></p><p class="output"><span class="detail-label">Publications</span><span class="detail-value"><a href="https://openaccess.thecvf.com/content/ICCV2021W/RPRMI/html/Majumdar_Unravelling_the_Effect_of_Image_Distortions_for_Biased_Prediction_of_ICCVW_2021_paper.html" target="_blank" rel="noopener">ICCVW 2021</a> · <a href="https://ojs.aaai.org/index.php/AAAI/article/view/21500" target="_blank" rel="noopener">AAAI 2022</a> · <a href="https://doi.org/10.1109/FG57933.2023.10042564" target="_blank" rel="noopener">FG 2023</a> · <a href="https://doi.org/10.1007/978-3-031-73223-2_4" target="_blank" rel="noopener">ECCV 2024</a> · <a href="https://data.mlr.press/assets/pdf/v02-22.pdf" target="_blank" rel="noopener">DMLR 2025</a></span></p></div>
+</details>
+</div>
+<figure class="research-visual has-figure">
+<img src="assets/images/research/decordface-metric.jpg" alt="Diagram of the mCEI metric: angular distance between clean and corrupted face embeddings grows with corruption severity." loading="lazy">
+<figcaption>The mCEI metric measures how far a face embedding drifts from the clean image as corruptions get more severe. <span class="fig-source">DMLR, 2025</span></figcaption>
+</figure>
+</div>
+</details>
+<details class="stream-fold">
+<summary class="stream-head"><span class="stream-title"><p class="stream-number">04 · Model adaptation</p>
+<h2>Adapting AI Models for Accessibility</h2></span></summary>
+<div class="research-stream reverse">
+<div class="research-copy">
+<p>My work on multilingual text-to-image generation examines how representations, model components, and adaptation strategies interact to influence performance and computational efficiency.</p>
+<details class="detail-fold">
+<summary>Learning · Skills · Domains · Publications</summary>
+<div class="research-detail"><p><span class="detail-label">Learning</span><span class="detail-value">Transfer learning and component-level modifications can enable more accessible AI at lower computational cost.</span></p><p><span class="detail-label">Skills</span><span class="detail-value">Model adaptation · Representation learning · Knowledge transfer · System-level reasoning</span></p><p><span class="detail-label">Domains</span><span class="detail-value">Generative AI · Multilingual AI</span></p><p class="output"><span class="detail-label">Publications</span><span class="detail-value">Resource-Efficient Multilingual Text-to-Image Learning (under review)</span></p></div>
+</details>
+</div>
+<figure class="research-visual has-figure">
+<img src="assets/images/research/adaptation-motor-examples.jpg" alt="Images generated for the prompt 'an electric motor with wires on it' in Chinese, Spanish, French and Italian: translation, existing methods, and the proposed method." loading="lazy">
+<figcaption>One prompt in four languages: translation and existing methods drift off-topic, while the adapted model stays faithful. <span class="fig-source">Under review</span></figcaption>
+</figure>
+</div>
+</details>
+</div>
+</section>
+<section class="publications">
+<div class="container">
+<details class="pub-fold">
+<summary class="publications-head"><p class="section-label">Publication record</p><h2>Publications</h2>
+<div class="publication-links">
+<a href="https://scholar.google.com/citations?user=aKKs_ogAAAAJ" rel="noopener" target="_blank">Google Scholar ↗</a>
+<a href="https://orcid.org/0000-0001-8910-4161" rel="noopener" target="_blank">ORCID ↗</a>
+</div>
+</summary>
+<div class="publication-list">
+<div class="publication-year">
+<span>In review</span>
+<div>
+<p><strong>Counterfactual-Style Analysis of Spurious Correlations in Text-to-Image Diffusion Models.</strong> Under review.</p>
+<p><strong>Resource-Efficient Multilingual Text-to-Image Learning.</strong> Under review.</p>
+</div>
+</div>
+<div class="publication-year">
+<span>2026</span>
+<div>
+<p><strong><a href="https://arxiv.org/abs/2603.29270" target="_blank" rel="noopener">Unbiased Model Prediction Without Using Protected Attribute Information.</a></strong> arXiv:2603.29270.</p>
+</div>
+</div>
+<div class="publication-year">
+<span>2025</span>
+<div>
+<p><strong><a href="https://data.mlr.press/assets/pdf/v02-22.pdf" target="_blank" rel="noopener">DecordFace: A Framework for Degraded and Corrupted Face Recognition.</a></strong> Journal of Data-centric Machine Learning Research.</p>
+<p><strong><a href="https://arxiv.org/abs/2502.09645" target="_blank" rel="noopener">From No to Know: Taxonomy, Challenges, and Opportunities for Negation Understanding in Multimodal Foundation Models.</a></strong> arXiv:2502.09645.</p>
+<p><strong><a href="https://openreview.net/forum?id=8NGKGTAD6F" target="_blank" rel="noopener">DIVINE: Diverse-Inconspicuous Feature Learning to Mitigate Abridge Learning.</a></strong> Transactions on Machine Learning Research (TMLR).</p>
+<p><strong><a href="https://doi.org/10.21203/rs.3.rs-6166408/v1" target="_blank" rel="noopener">Self-Supervised Curriculum-based Class Incremental Learning.</a></strong> Research Square (preprint).</p>
+</div>
+</div>
+<div class="publication-year">
+<span>2024</span>
+<div>
+<p><strong><a href="https://doi.org/10.1038/s42256-024-00874-y" target="_blank" rel="noopener">On responsible machine learning datasets emphasizing fairness, privacy, and regulatory norms with examples in biometrics and healthcare.</a></strong> Nature Machine Intelligence.</p>
+<p><strong><a href="https://doi.org/10.1007/978-3-031-73223-2_4" target="_blank" rel="noopener">Navigating text-to-image generative bias across Indic languages.</a></strong> European Conference on Computer Vision (ECCV).</p>
+<p><strong><a href="https://doi.org/10.1109/TBIOM.2024.3487482" target="_blank" rel="noopener">Deephynet: Towards detecting phylogeny in deepfakes.</a></strong> IEEE Transactions on Biometrics, Behavior, and Identity Science.</p>
+</div>
+</div>
+<div class="publication-year">
+<span>2023</span>
+<div>
+<p><strong><a href="https://doi.org/10.1109/FG57933.2023.10042564" target="_blank" rel="noopener">Are Face Detection Models Biased?</a></strong> IEEE International Conference on Automatic Face and Gesture Recognition (FG).</p>
+<p><strong><a href="https://doi.org/10.1016/bs.host.2023.01.002" target="_blank" rel="noopener">On bias and fairness in deep learning-based facial analysis.</a></strong> Handbook of Statistics, Vol. 48.</p>
+<p><strong><a href="https://openaccess.thecvf.com/content/CVPR2023/html/Narayan_DF-Platter_Multi-Face_Heterogeneous_Deepfake_Dataset_CVPR_2023_paper.html" target="_blank" rel="noopener">DF-Platter: Multi-Face Heterogeneous Deepfake Dataset.</a></strong> IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR).</p>
+<p><strong><a href="https://doi.org/10.1109/TAI.2023.3299894" target="_blank" rel="noopener">Low-quality deepfake detection via unseen artifacts.</a></strong> IEEE Transactions on Artificial Intelligence.</p>
+<p><strong><a href="https://openreview.net/forum?id=udl9OobOxZu" target="_blank" rel="noopener">Self-Supervised Continual Learning.</a></strong> ICLR Tiny Papers Track.</p>
+<p><strong><a href="https://doi.org/10.1109/FG57933.2023.10042797" target="_blank" rel="noopener">PhygitalNet: Unified face presentation attack detection via one-class isolation learning.</a></strong> IEEE International Conference on Automatic Face and Gesture Recognition (FG).</p>
+</div>
+</div>
+<div class="publication-year">
+<span>2022</span>
+<div>
+<p><strong><a href="https://ojs.aaai.org/index.php/AAAI/article/view/21500" target="_blank" rel="noopener">Anatomizing bias in facial analysis.</a></strong> Proceedings of the AAAI Conference on Artificial Intelligence.</p>
+<p><strong><a href="https://doi.org/10.1371/journal.pone.0271931" target="_blank" rel="noopener">A novel abnormality annotation database for COVID-19 affected frontal lung X-rays.</a></strong> PLOS ONE.</p>
+<p><strong><a href="https://doi.org/10.1016/j.patcog.2021.108243" target="_blank" rel="noopener">Multi-task driven explainable diagnosis of COVID-19 using chest X-ray images.</a></strong> Pattern Recognition.</p>
+<p><strong><a href="https://openaccess.thecvf.com/content/CVPR2022W/FaDE-TCV/html/Narayan_DeSI_Deepfake_Source_Identifier_for_Social_Media_CVPRW_2022_paper.html" target="_blank" rel="noopener">Desi: Deepfake source identifier for social media.</a></strong> IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops.</p>
+<p><strong><a href="https://doi.org/10.1109/IJCB54206.2022.10007968" target="_blank" rel="noopener">Deephy: On deepfake phylogeny.</a></strong> IEEE International Joint Conference on Biometrics (IJCB).</p>
+</div>
+</div>
+<div class="publication-year">
+<span>2021</span>
+<div>
+<p><strong><a href="https://openaccess.thecvf.com/content/ICCV2021W/RPRMI/html/Majumdar_Unravelling_the_Effect_of_Image_Distortions_for_Biased_Prediction_of_ICCVW_2021_paper.html" target="_blank" rel="noopener">Unravelling the effect of image distortions for biased prediction of pre-trained face recognition models.</a></strong> IEEE/CVF ICCV Workshop on Responsible Pattern Recognition and Machine Intelligence (RPRMI).</p>
+<p><strong><a href="https://doi.org/10.1109/FG52635.2021.9666790" target="_blank" rel="noopener">Aecnet: Attentive efficientnet for crowd counting.</a></strong> IEEE International Conference on Automatic Face and Gesture Recognition (FG).</p>
+</div>
+</div>
+</div>
+</details>
+<details class="pub-fold collab-fold">
+<summary class="publications-head"><p class="section-label">Who I've worked with</p><h2>Collaborations</h2></summary>
+<div class="publication-list collab-list">
+<div class="collab-cards">
+<div class="collab-card">
+<div class="collab-logo"><img class="emblem" src="assets/logos/iitj.png" alt=""></div>
+<p class="collab-name">IIT Jodhpur</p>
+<p class="collab-desc">Image Analysis and Biometrics Lab. Doctoral research with Prof. Mayank Vatsa and Prof. Richa Singh.</p>
+</div>
+<div class="collab-card">
+<div class="collab-logo"><img src="assets/logos/meta.svg" alt=""></div>
+<p class="collab-name">Meta, Menlo Park</p>
+<p class="collab-desc">Tal Hassner and Tamar Glaser, on evaluation tooling, generative models and responsible datasets.</p>
+</div>
+<div class="collab-card">
+<div class="collab-logo"><img src="assets/logos/nvidia.svg" alt=""></div>
+<p class="collab-name">NVIDIA India</p>
+<p class="collab-desc">Self-supervised, curriculum-based class incremental learning.</p>
+</div>
+<div class="collab-card">
+<div class="collab-logo"><img src="assets/logos/microsoft.svg" alt=""></div>
+<p class="collab-name">Microsoft Research India</p>
+<p class="collab-desc">The Voice-to-Discrete-Data (V2DD) project.</p>
+</div>
+<div class="collab-card">
+<div class="collab-logo"><img class="wide" src="assets/logos/ashoka.png" alt=""></div>
+<p class="collab-name">Ashoka University</p>
+<p class="collab-desc">Koita Centre for Digital Health. Evaluating multilingual clinical AI on the V2DD project.</p>
+</div>
+</div>
+<div class="collab-group">
+<span>Government projects</span>
+<div>
+<p><strong>NITI Aayog.</strong> Face recognition benchmarking for the DigiYatra Challenge (2022).</p>
+<p><strong>MeitY and MHA.</strong> Deepfake and presentation attack detection (2021–22).</p>
+</div>
+</div>
+</div>
+</details>
+</div>
+</section>
+</main>
+<footer>
+<div class="container footer-inner">
+<span>© 2026 Surbhi Mittal</span>
+<a href="mailto:surbhi@surbhi-mittal.com">Email</a>
+</div>
+</footer>
+<script data-goatcounter="https://surbhim.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script>document.addEventListener("contextmenu",e=>{if(e.target.closest("img"))e.preventDefault()});document.addEventListener("dragstart",e=>{if(e.target.closest("img"))e.preventDefault()});</script>
+</body>
+</html>
